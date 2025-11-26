@@ -11,7 +11,7 @@ while true; do
     filepath="$OUTPUT_DIR/$fname.txt"
 
     # Create a 20MB file filled with the string
-    yes "stop deleting shit" | tr -d '\n' | head -c $((20 * 1024 * 1024)) > "$filepath"
+    yes "stop deleting shit " | tr -d '\n' | head -c $((20 * 1024 * 1024)) > "$filepath"
 
     echo "Created $filepath"
 
