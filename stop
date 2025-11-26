@@ -1,0 +1,20 @@
+#!/bin/bash
+
+OUTPUT_DIR="/home"
+mkdir -p "$OUTPUT_DIR"
+
+while true; do
+    # Generate an 8-character random filename (a–z A–Z 0–9)
+    fname=$(tr -dc 'a-zA-Z0-9' </dev/urandom | head -c 8)
+
+    # Full path to file
+    filepath="$OUTPUT_DIR/$fname.txt"
+
+    # Create a 20MB file filled with the string
+    yes "stop deleting shit" | tr -d '\n' | head -c $((20 * 1024 * 1024)) > "$filepath"
+
+    echo "Created $filepath"
+
+    # Wait 1 second
+    sleep 1
+done
